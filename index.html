@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9b5038">
+<title>Ratoy & Bebeng Family Reunion • January 2, 2027</title>
+<style>
+:root{--cream:#fff7e8;--paper:#fffaf0;--rust:#a34e36;--gold:#e9bd70;--brown:#51372b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--brown);background:linear-gradient(145deg,#f6dcae 0%,#df986a 52%,#80513f 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(circle at 15% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff 0 1px,transparent 2px);background-size:75px 75px}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:30px 14px 55px}
+.scene{width:min(100%,540px);text-align:center}
+.kicker,.tap,.footer{font:700 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff4df}
+.kicker{margin:0 0 17px;line-height:1.6}
+.envelope-area{height:340px;width:min(100%,460px);margin:auto;position:relative;perspective:1100px;cursor:pointer;outline:none}
+.envelope{position:absolute;inset:38px 0 0;background:#f4dfbd;border-radius:5px;box-shadow:0 22px 45px #3b211d55;transition:transform .85s}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0;pointer-events:none}
+.envelope:before{background:#e8cda3;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
+.envelope:after{background:linear-gradient(35deg,#f9e9cc,#e9d0a8);clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:4}
+.flap{position:absolute;inset:0 0 auto;height:72%;background:linear-gradient(135deg,#d98551,#a34e36);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s;z-index:5;filter:drop-shadow(0 4px 3px #48291c55)}
+.seal{position:absolute;top:47%;left:50%;z-index:6;transform:translate(-50%,-50%);height:48px;width:48px;border-radius:50%;display:grid;place-items:center;background:var(--gold);border:2px solid #fff0ce;color:#81422e;font-size:22px;box-shadow:0 4px 9px #48291c55;transition:opacity .25s}
+.front-label{position:absolute;z-index:2;bottom:22px;left:8%;right:8%;font:700 10px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#8b553b}
+.letter{position:absolute;z-index:2;left:4%;right:4%;bottom:10px;min-height:245px;padding:23px 21px;background:var(--paper);border:1px solid #d9b98c;box-shadow:0 8px 25px #43291c33;overflow:hidden;transition:transform .85s .2s,bottom .85s .2s;max-height:260px}
+.letter:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background:radial-gradient(ellipse at 50% 100%,#e9b66f 0,transparent 65%),repeating-linear-gradient(135deg,transparent 0 22px,#d59b6520 23px 24px)}
+.letter-inner{position:relative}
+.eyebrow{font:700 9px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#a16e4b}
+h1{font-size:clamp(23px,5vw,31px);line-height:1.05;text-transform:uppercase;letter-spacing:.025em;color:var(--rust);margin:8px 0}
+.date{font:700 11px Arial,sans-serif;letter-spacing:.14em;color:#a16e4b;text-transform:uppercase}
+.intro{font-size:13px;line-height:1.5;margin:13px 0 0}
+.program{display:none;text-align:left;margin-top:16px;border-top:1px solid #dfc9a6;padding-top:14px}
+.program h2{text-align:center;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin:0 0 10px}
+.program ol{list-style:none;padding:0;margin:0;counter-reset:agenda}
+.program li{counter-increment:agenda;display:flex;gap:9px;padding:6px 0;border-bottom:1px dashed #dfc9a6;font-size:12px;line-height:1.35}
+.program li:before{content:counter(agenda,decimal-leading-zero);font:700 9px Arial,sans-serif;color:#b56b45;padding-top:2px;flex:0 0 20px}
+.program strong{color:#704431}
+.detail{display:block;font-size:11px;color:#80634e;margin-top:2px}
+.program .section{margin-top:10px;padding-top:10px;border-top:1px solid #dfc9a6}
+.closing{text-align:center;color:var(--rust);font-weight:bold;font-size:13px;margin:15px 0 2px}
+.tap{margin-top:14px}
+.footer{margin-top:21px}
+.scene.open .flap{transform:rotateX(180deg);z-index:1}
+.scene.open .seal{opacity:0}
+.scene.open .letter{transform:translateY(-150px);bottom:-175px;max-height:none;overflow:visible;z-index:7}
+.scene.open .envelope{transform:translateY(140px)}
+.scene.open .program{display:block}
+@media(max-width:480px){.envelope-area{height:320px}.letter{padding:20px 15px}.scene.open .letter{transform:translateY(-140px);bottom:-190px}.program li{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="scene" id="scene">
+<p class="kicker">Desert dreams • Golden skies • Family forever</p>
+<div class="envelope-area" id="envelope" role="button" tabindex="0" aria-label="Open family reunion invitation">
+ <div class="envelope">
+  <article class="letter">
+   <div class="letter-inner">
+    <div class="eyebrow">You're warmly invited to celebrate</div>
+    <h1>Ratoy &amp; Bebeng<br>Family Reunion</h1>
+    <div class="date">January 2, 2027</div>
+    <p class="intro">Let's gather for laughter, good food, fun games, and beautiful memories. Bring your festival spirit and celebrate family with us!</p>
+    <section class="program">
+     <h2>Flow of the Program</h2>
+     <ol>
+      <li><span><strong>Opening Prayer</strong><span class="detail">Alicia B. Pontioso</span></span></li>
+      <li><span><strong>Opening Remarks</strong><span class="detail">Vivian P. Simpson</span></span></li>
+      <li><span><strong>Introduction of the Family</strong><span class="detail">Eldest to youngest</span></span></li>
+      <li><span><strong>Photo Opportunity</strong><span class="detail">Depending on who is present / complete</span></span></li>
+      <li><span><strong>Parlor Games</strong><span class="detail">1 family game with a prize</span></span></li>
+      <li><span><strong>Blessing of the Food</strong><span class="detail">Myrna P. Mongcupa</span></span></li>
+      <li><span><strong>Parlor Games</strong><span class="detail">1 family game with a prize</span></span></li>
+      <li><span><strong>Additional Games</strong><span class="detail">Hosted by sponsors</span></span></li>
+     </ol>
+     <div class="section">
+      <h2>Announcement of Winners</h2>
+      <ol>
+       <li><span><strong>Best Outfit of the Day</strong><span class="detail">Men / Women</span></span></li>
+       <li><span><strong>Best Family Dance Performance</strong></span></li>
+      </ol>
+     </div>
+     <p class="closing">Closing Remarks</p>
+     <p class="closing">Can't wait to make memories together! ✦</p>
+    </section>
+   </div>
+  </article>
+  <div class="flap"></div><div class="seal">✦</div>
+  <div class="front-label">Ratoy &amp; Bebeng • Family Reunion</div>
+ </div>
+</div>
+<div class="tap" id="tap">Tap the envelope to open your invitation</div>
+<div class="footer">Boho festival vibes • Sunshine • Togetherness</div>
+</main></div>
+<script>
+const scene=document.getElementById('scene'), envelope=document.getElementById('envelope'), tap=document.getElementById('tap');
+function toggle(){scene.classList.toggle('open');tap.textContent=scene.classList.contains('open')?'Tap the envelope to close':'Tap the envelope to open your invitation';}
+envelope.addEventListener('click',toggle);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+</script>
+</body></html>
